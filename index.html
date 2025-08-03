@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>УП «Брестская СПМК-132»</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --red: #D22730;
+      --green: #009739;
+      --white: #FFFFFF;
+      --gray: #f5f5f5;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--gray);
+      color: #222;
+    }
+    header {
+      background: linear-gradient(90deg, var(--red) 60%, var(--green) 100%);
+      color: var(--white);
+      padding: 1.5rem 0 1rem 0;
+      text-align: center;
+      position: relative;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: var(--green);
+      gap: 2rem;
+      padding: 0.5rem 0;
+    }
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 0.3rem 1rem;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+    nav a.active, nav a:hover {
+      background: var(--red);
+    }
+    .currency-bar {
+      background: var(--red);
+      color: var(--white);
+      text-align: center;
+      padding: 0.5rem 0;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      padding: 2rem;
+    }
+    h1, h2 {
+      color: var(--red);
+    }
+    .vacancy-list {
+      margin-bottom: 2rem;
+    }
+    .vacancy {
+      border-left: 5px solid var(--green);
+      background: #f8f8f8;
+      margin-bottom: 1.2rem;
+      padding: 1rem 1.5rem;
+      border-radius: 6px;
+    }
+    .career-form {
+      background: #f3f3f3;
+      padding: 1.5rem;
+      border-radius: 8px;
+      max-width: 400px;
+      margin: 0 auto;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .career-form label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 500;
+    }
+    .career-form input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+    .career-form button {
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 4px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .career-form button:hover {
+      background: var(--red);
+    }
+    .success-message {
+      color: var(--green);
+      font-weight: bold;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      main { padding: 1rem; }
+      .career-form { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>УП «Брестская СПМК-132»</h1>
+    <p>Строительство и модернизация промышленных и сельскохозяйственных объектов</p>
+  </header>
+  <div class="currency-bar" id="currencyBar">
+    Загрузка курса валют...
+  </div>
+  <nav>
+    <a href="#" class="active" onclick="showTab('about', event)">О компании</a>
+    <a href="#" onclick="showTab('projects', event)">Проекты</a>
+    <a href="#" onclick="showTab('career', event)">Карьера</a>
+    <a href="#" onclick="showTab('contacts', event)">Контакты</a>
+  </nav>
+  <main>
+    <!-- О компании -->
+    <section id="aboutTab">
+      <h2>О компании</h2>
+      <p>
+        УП «Брестская СПМК-132» — дочернее предприятие ГППСУП «Объединение Брестоблсельстрой», основано 1 июля 1981 года. Основные направления деятельности: монтаж технологического оборудования, строительство и реконструкция промышленных и сельскохозяйственных объектов, инженерная инфраструктура, монтаж металлоконструкций.
+      </p>
+    </section>
+    <!-- Проекты -->
+    <section id="projectsTab" style="display:none;">
+      <h2>Ключевые проекты</h2>
+      <ul>
+        <li>Реконструкция цеха по выпуску битумных катионных эмульсий «Бронная Гора»</li>
+        <li>Березовский сыродельный и мясоконсервный комбинаты</li>
+        <li>Реконструкция котельных в городах Высокое, Каменец, Столин, Ивацевичи</li>
+        <li>АЗС в Кобрине и у погранперехода «Варшавский мост»</li>
+        <li>Молочно-товарные фермы в Пружанском, Березовском, Каменецком, Малоритском, Столинском районах</li>
+        <li>Модернизация Горынского КСМ, Ганцевичского завода КПД</li>
+        <li>Птицефабрика при д. Приборово, ОАО «Комаровка»</li>
+        <li>Тепловые сети в Бресте, Дрогичине, Каменце</li>
+      </ul>
+    </section>
+    <!-- Карьера -->
+    <section id="careerTab" style="display:none;">
+      <h2>Карьера</h2>
+      <div class="vacancy-list">
+        <div class="vacancy">
+          <strong>Инженер-строитель</strong><br>
+          Требования: высшее образование, опыт работы от 2 лет.<br>
+          <em>Зарплата: от 1800 BYN</em>
+        </div>
+        <div class="vacancy">
+          <strong>Сметчик</strong><br>
+          Требования: профильное образование, знание ПО АВС-4.<br>
+          <em>Зарплата: от 1500 BYN</em>
+        </div>
+        <div class="vacancy">
+          <strong>Электромонтажник</strong><br>
+          Требования: опыт работы, 3-4 разряд.<br>
+          <em>Зарплата: от 1200 BYN</em>
+        </div>
+      </div>
+      <form class="career-form" id="careerForm" autocomplete="off">
+        <div class="success-message" id="successMsg" style="display:none;">Спасибо! Ваша заявка отправлена.</div>
+        <label for="fname">Имя *</label>
+        <input type="text" id="fname" name="fname" required>
+        <label for="lname">Фамилия *</label>
+        <input type="text" id="lname" name="lname" required>
+        <label for="email">Электронная почта *</label>
+        <input type="email" id="email" name="email" required placeholder="example@email.com">
+        <label for="phone">Телефон *</label>
+        <input type="tel" id="phone" name="phone" required placeholder="+375 (__) ___-__-__">
+        <button type="submit">Оставить заявку</button>
+      </form>
+    </section>
+    <!-- Контакты -->
+    <section id="contactsTab" style="display:none;">
+      <h2>Контакты</h2>
+      <p>
+        <strong>Начальник:</strong> Альтшулер Олег Леонидович<br>
+        <strong>Телефон:</strong> 41-22-88 (приём: понедельник 16:00–17:00)<br>
+        <strong>Главный инженер:</strong> Нахайчук Андрей Михайлович<br>
+        <strong>Телефон:</strong> 41-05-15 (приём: пятница)<br>
+        <br>
+        <strong>Адрес:</strong> г. Брест, Республика Беларусь
+      </p>
+    </section>
+  </main>
+  <script>
+    // Вкладки
+    function showTab(tab, e) {
+      if (e) e.preventDefault();
+      document.getElementById('aboutTab').style.display = (tab === 'about') ? '' : 'none';
+      document.getElementById('projectsTab').style.display = (tab === 'projects') ? '' : 'none';
+      document.getElementById('careerTab').style.display = (tab === 'career') ? '' : 'none';
+      document.getElementById('contactsTab').style.display = (tab === 'contacts') ? '' : 'none';
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      if (tab === 'about') document.querySelectorAll('nav a')[0].classList.add('active');
+      if (tab === 'projects') document.querySelectorAll('nav a')[1].classList.add('active');
+      if (tab === 'career') document.querySelectorAll('nav a')[2].classList.add('active');
+      if (tab === 'contacts') document.querySelectorAll('nav a')[3].classList.add('active');
+    }
+
+    // Курс валют
+    async function updateCurrencyBar() {
+      const bar = document.getElementById('currencyBar');
+      try {
+        // Получаем курс USD/BYN и EUR/BYN
+        const [usd, eur] = await Promise.all([
+          fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd/byn.json').then(r=>r.json()),
+          fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur/byn.json').then(r=>r.json())
+        ]);
+        bar.textContent = `Курс: 1 USD = ${usd.byn.toFixed(3)} BYN | 1 EUR = ${eur.byn.toFixed(3)} BYN`;
+      } catch (e) {
+        bar.textContent = 'Не удалось загрузить курс валют';
+      }
+    }
+    updateCurrencyBar();
+
+    // Форма "Карьера"
+    document.getElementById('careerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      // Простая валидация
+      const fname = document.getElementById('fname').value.trim();
+      const lname = document.getElementById('lname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      if (!fname || !lname || !email || !phone) return;
+      // Здесь можно добавить отправку на сервер или на почту
+      document.getElementById('successMsg').style.display = 'tusarillo007@gmail.com';
+      setTimeout(() => {
+        document.getElementById('successMsg').style.display = 'none';
+        document.getElementById('careerForm').reset();
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
